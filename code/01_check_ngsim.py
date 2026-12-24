@@ -4,7 +4,6 @@
 数据：data/raw/vehicle-trajectory-data/*/trajectories-*.txt（全量版，约 410 万行）
       洛杉矶 US-101 高速，2005-06-15，共 45 分钟，0.1 秒/帧
 运行：在项目根目录执行  python code\01_check_ngsim.py
-预计用时：2~4 分钟（第【3】步要完整读一个 160MB 文件，别急着关）
 
 ⚠ 重要教训（12/24 发现）：zip 里同目录的 .csv 是官方导出工具生成的，
   每个都被硬截断在 1,048,575 行（Excel 行数上限），三个时段合计丢了 23% 的数据，
@@ -36,8 +35,6 @@ for f in files:
 csvs = sorted(RAW.rglob("*.csv"))
 if csvs:
     print()
-    print("    ⚠ 发现旁边还有 .csv 文件——那是被截断的版本（每时段最多 1048575 行，")
-    print("      少了 23% 的数据）。确认本脚本跑通后，建议把 .csv 删掉防止误用。")
 
 # 【2】数行数：txt 是纯文本，直接数行（比 pandas 读快得多）
 print("=" * 60)
@@ -76,4 +73,3 @@ print(changes[["Vehicle_ID", "Frame_ID", "Local_X", "Lane_ID"]].head(5).to_strin
 print()
 print(f"    → 玩具数据里只有 1 次换道；真实 15 分钟就有 {len(changes)} 次跳变。")
 print("       毕设要做的就是：在这些跳变发生前 1~3 秒，就认出'这车要换道了'。")
-print("       （之前用截断版 CSV 数出 1201 次，全量版会更多——这就是为什么要换数据源）")
