@@ -1,0 +1,11 @@
+# 大体积原始数据：只留在本地，不进版本库
+data/raw/
+data/processed/
+
+# Python 运行缓存
+__pycache__/
+*.pyc
+
+# 系统临时文件
+Thumbs.db
+.DS_Store

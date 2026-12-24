@@ -49,5 +49,5 @@ changes = df[df["Lane_change"] != 0]
 print(changes[["Vehicle_ID", "Frame_ID", "Local_X", "Lane_ID"]].to_string(index=False))
 print()
 print("    → 32 行玩具数据里，换道事件被我们抓到了！")
-print("    → 毕设要做的，就是把同样的操作放到 1185 万行 NGSIM 上，")
+print("    → 毕设要做的，就是把同样的操作放到 410 万行 NGSIM 上，")
 print("       再把'换道前 2 秒的轨迹'拿出来做预测。")
