@@ -11,7 +11,7 @@
 | 计划周期 | 2026-12-23 — 2027-06-10 |
 | 主数据集 | NGSIM（美国政府公开数据，10Hz，约 410 万行） |
 | 加分数据集 | HighD（申请制，非商业免费，约 1 周审批） |
-| 数据存储 | SQLite 关系数据库（轨迹 / 换道事件 / 样本 / 实验记录） |
+| 数据存储 | MySQL 8.0 关系数据库（轨迹 / 换道事件 / 样本 / 实验记录），数据文件位于 D 盘 `D:/MySQLData/lanechange` |
 | 交互界面 | Streamlit 可视化与预测 Demo |
 
 ## 研究思路
@@ -22,7 +22,7 @@
     → 换道事件识别（Lane_ID 跳变 + 复合键分组 + shift(-10) 防抖）
     → 滑动窗口特征工程（速度 / 加速度 / 横向速度 / 车头间距）
     → 样本与标签构造（过去 2 秒特征 → 未来 2 秒标签，防泄漏）
-    → 存入 SQLite 数据库（trajectory / lane_change_event / sample / experiment）
+    → 存入 MySQL 数据库（trajectory / lane_change_event / sample / experiment）
     → 基线模型（逻辑回归 / 随机森林）
     → 对比实验与性能评价（模型 / 不平衡处理 / 预警时间 / 特征消融 / 跨时段泛化）
     → 可视化交互前端（数据看板 / 评估对比 / 换道意图预测 Demo）
@@ -33,13 +33,15 @@
 
 | 层 | 内容 | 关键文件 |
 |---|---|---|
-| 数据层 | 轨迹、换道事件、样本入 SQLite；提供 SQL 查询与统计 | `code/05_build_db.py`，`data/processed/lanechange.db` |
+| 数据层 | 轨迹、换道事件、样本入 MySQL（库 `lanechange`）；提供 SQL 查询与统计 | `code/05_build_db.py` |
 | 模型层 | 基线模型训练、对比实验、性能评价、结果写回数据库 | `code/06_train_baseline.py`，`code/07_experiments.py` |
 | 交互层 | Streamlit 网页：数据看板 / 事件分析 / 模型评估 / 预测 Demo | `app.py`（`streamlit run app.py`） |
 
-## 数据库设计（SQLite）
+## 数据库设计（MySQL 8.0）
 
-数据库文件 `data/processed/lanechange.db`（可由建库脚本随时重建，不入 git）。
+数据库名 `lanechange`（utf8mb4），由 `code/05_build_db.py` 从原始数据一键重建（约 6.7 分钟）。
+表数据文件存放在 D 盘 `D:/MySQLData/lanechange`（建表时用 `DATA DIRECTORY` 选项，并在 `my.ini` 中配置 `innodb_directories = D:/MySQLData`）。
+连接凭据放在 `.env`（已加入 `.gitignore`，不进版本库；应用使用最小权限账号 `lane_user`）。
 
 | 表 | 内容 | 规模 | 主键 / 关系 |
 |---|---|---|---|
@@ -96,7 +98,7 @@ WHERE s.label = 1 GROUP BY e.direction;
 - [x] 下载并理解 NGSIM 数据
 - [x] 识别换道事件，输出 lane_changes.csv
 - [x] 构造换道样本数据集（11,270 条：正 1,610 / 负 9,660）
-- [ ] 数据库设计与建库（SQLite：轨迹 / 事件 / 样本 / 实验表）
+- [x] 数据库设计与建库（MySQL 8.0：轨迹 / 事件 / 样本 / 实验表，数据落 D 盘）
 - [ ] 训练基线模型（逻辑回归 / 随机森林）
 - [ ] 对比实验与性能评价（模型 / 不平衡 / 预警时间 / 特征消融 / 跨时段）
 - [ ] 可视化交互前端（Streamlit：数据看板 / 评估对比 / 预测 Demo）
@@ -105,7 +107,7 @@ WHERE s.label = 1 GROUP BY e.direction;
 
 ## 目录结构
 
-- `data/`：数据文件（`raw/` 原始数据、`processed/` 中间数据与 SQLite 数据库，均不上传）
+- `data/`：数据文件（`raw/` 原始数据、`processed/` 中间数据，均不上传；数据库文件在 D:/MySQLData/lanechange）
   - `lane_changes.csv`：候选换道事件（1,805）
   - `lane_changes_filtered.csv`：防抖动过滤后的真换道事件（1,670）
   - `lane_samples.csv`：换道意图样本集（11,270 × 14）
@@ -127,4 +129,4 @@ WHERE s.label = 1 GROUP BY e.direction;
 ## 说明
 
 本仓库用于记录毕业设计的完整过程：代码、图表、笔记与论文材料。
-原始数据与可重建的 SQLite 数据库因体积原因不纳入版本管理，详见 `.gitignore`。
+原始数据因体积原因不纳入版本管理，详见 `.gitignore`；MySQL 数据库可通过建库脚本随时重建。
