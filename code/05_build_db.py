@@ -148,6 +148,9 @@ CREATE TABLE sample (
     f"""
 CREATE TABLE experiment (
     exp_id          INT AUTO_INCREMENT PRIMARY KEY,
+    exp_group       VARCHAR(20) NOT NULL DEFAULT 'unknown',
+    exp_variant     VARCHAR(60) NULL,
+    threshold_val   DOUBLE NULL,
     exp_time        DATETIME NOT NULL,
     model_name      VARCHAR(50) NOT NULL,
     feature_set     VARCHAR(100),
@@ -159,7 +162,9 @@ CREATE TABLE experiment (
     roc_auc         DOUBLE,
     pr_auc          DOUBLE,
     runtime_sec     DOUBLE,
-    notes           VARCHAR(255)
+    notes           VARCHAR(255),
+    INDEX idx_exp_group (exp_group),
+    INDEX idx_exp_variant (exp_variant)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 {DD_OPT}
 """,
 ]

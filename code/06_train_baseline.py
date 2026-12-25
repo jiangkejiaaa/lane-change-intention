@@ -66,7 +66,7 @@ models = {
 
 # 清掉上一次的 baseline 记录（保证脚本可反复运行、不重复累积）
 with engine.begin() as conn:
-    conn.execute(text("DELETE FROM experiment WHERE notes LIKE '06_baseline%'"))
+    conn.execute(text("DELETE FROM experiment WHERE exp_group='baseline'"))
 
 rows = []
 for name, model in models.items():
@@ -78,6 +78,9 @@ for name, model in models.items():
     pred = (prob >= 0.5).astype(int)        # 默认阈值 0.5 → 0/1 硬判决
 
     row = {
+        "exp_group": "baseline",
+        "exp_variant": name,
+        "threshold_val": 0.5,
         "model_name": name,
         "feature_set": "all9",
         "params": "pipeline: StandardScaler + LogisticRegression(max_iter=1000, C=1.0)" if name == "LogisticRegression"
