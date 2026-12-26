@@ -76,8 +76,3 @@ print(result["direction"].value_counts().to_string())
 print("换道前车道分布：")
 print(result["from_lane"].value_counts().sort_index().to_string())
 
-# ---------- 加分题（v2 再做，现在不用管） ----------
-# NGSIM 是人工从视频里逐帧抄写的，Lane_ID 偶尔抄错一帧，造成"假跳变"：
-# 真换道后车会在新车道连续待很多帧，假跳变下一帧就跳回去了。
-# 判别办法（下次一起写）：对每辆车看 Lane_ID.shift(-10)（往后看 10 行），
-# 10 行之后还在 to_lane 上 → 真换道；否则丢弃。
