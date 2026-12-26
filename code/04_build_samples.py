@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-04_build_samples.py —— 构造换道样本数据集（12/25 里程碑⑤）
+04_build_samples.py —— 构造换道样本数据集
 每个样本 = (一辆车, 一个时刻 t)，9 个过去特征 + 1 个未来标签
 输入：data/raw/ 三个 txt + data/lane_changes_filtered.csv（1670 个真换道事件）
 输出：data/lane_samples.csv

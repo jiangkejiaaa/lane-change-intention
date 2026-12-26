@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-01_check_ngsim.py —— 检查下载好的 NGSIM US-101 真实数据（12/24 任务）
+01_check_ngsim.py —— 检查下载好的 NGSIM US-101 真实数据
 数据：data/raw/vehicle-trajectory-data/*/trajectories-*.txt（全量版，约 410 万行）
       洛杉矶 US-101 高速，2005-06-15，共 45 分钟，0.1 秒/帧
 运行：在项目根目录执行  python code\01_check_ngsim.py
 
-⚠ 重要教训（12/24 发现）：zip 里同目录的 .csv 是官方导出工具生成的，
+⚠ 重要教训：zip 里同目录的 .csv 是官方导出工具生成的，
   每个都被硬截断在 1,048,575 行（Excel 行数上限），三个时段合计丢了 23% 的数据，
   而且丢的全是每个时段的尾部——所以本项目一律使用 .txt 全量版，不碰 .csv。
   单位提醒：NGSIM 是英制——Local_X/Y、v_Length 单位是英尺，v_Vel 是英尺/秒。

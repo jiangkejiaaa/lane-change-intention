@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-07_exp_b_imbalance.py —— 实验 B：类别不平衡处理对比（12/25）
+07_exp_b_imbalance.py —— 实验 B：类别不平衡处理对比
 数据来源：MySQL lanechange 数据库 sample 表
 对比方案：
   A 默认阈值 0.5：LR / LR+class_weight / RF / RF+class_weight

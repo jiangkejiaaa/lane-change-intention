@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-02_extract_lane_changes.py —— 从 NGSIM US-101 提取换道事件（12/24 里程碑④）
+02_extract_lane_changes.py —— 从 NGSIM US-101 提取换道事件
 输入：data/raw/vehicle-trajectory-data/*/trajectories-*.txt（3 个时段，约 410 万行）
 输出：data/lane_changes.csv（每行 = 一次主线车道间的换道事件）
 运行：在项目根目录执行  python code\02_extract_lane_checks.py ←（别照抄这行，文件名以你建的为准）

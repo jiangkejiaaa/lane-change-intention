@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-10_exp_e_crossperiod.py —— 实验 E：跨时段泛化（12/26）
+10_exp_e_crossperiod.py —— 实验 E：跨时段泛化
 数据来源：MySQL lanechange 数据库 sample 表（11,270 条）
 划分方式：按时段划分 —— 时段 1+2 训练 → 时段 3 测试
         时段 3 是"未来"数据，模型从未见过（时间外推），检验模型是否真的学会规律

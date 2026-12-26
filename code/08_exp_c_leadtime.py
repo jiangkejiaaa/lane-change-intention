@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-08_exp_c_leadtime.py —— 实验 C：提前预警时间对比（12/25）
+08_exp_c_leadtime.py —— 实验 C：提前预警时间对比
 对比 H = 5 / 10 / 15 / 20 帧（0.5 / 1.0 / 1.5 / 2.0 秒）提前量的预测性能
 数据来源：MySQL lanechange 数据库的 trajectory 表（410 万行）+ lane_change_event 表（1670 个事件）
         —— 注意：sample 表只有 H=20 的样本，所以实验 C 要从 trajectory 重新构造样本

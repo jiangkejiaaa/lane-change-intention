@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-00_warmup.py —— pandas 第一次试手（12/24 任务③）
+00_warmup.py —— pandas 第一次试手
 数据：data/sample_mini.csv —— 32 行迷你轨迹数据（玩具版 NGSIM）
      3 辆车，其中 2 号车在第 8 帧左右从车道 2 换到了车道 3（一次换道事件！）
 运行：在项目根目录执行  python code\00_warmup.py

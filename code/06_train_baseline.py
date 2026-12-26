@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-06_train_baseline.py —— 基线模型：逻辑回归 vs 随机森林（12/25 里程碑⑥）
+06_train_baseline.py —— 基线模型：逻辑回归 vs 随机森林
 数据来源：MySQL lanechange 数据库的 sample 表（11,270 条，9 个特征 + label）
           —— 从这一步起不再读 txt/CSV，全部从数据库取数
 划分：按 (period, vehicle_id) 分组，GroupShuffleSplit 20% 测试，random_state=42

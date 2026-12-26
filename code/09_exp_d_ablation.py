@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-09_exp_d_ablation.py —— 实验 D：特征消融（12/26）
+09_exp_d_ablation.py —— 实验 D：特征消融
 数据来源：MySQL lanechange 数据库 sample 表（11,270 条，与 06 相同的分组划分）
 三组特征（看哪些特征真正在出力）：
   speed4      仅纵向动力学：v_vel_mean / v_vel_std / v_vel_last / v_acc_mean

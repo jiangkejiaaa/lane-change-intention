@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-05_build_db.py —— 建立 MySQL 数据库 lanechange 并导入数据（12/25 里程碑⑤'，MySQL 版）
+05_build_db.py —— 建立 MySQL 数据库 lanechange 并导入数据（MySQL 版）
 
 前提（已由 root 一次性完成）：
   1. 已创建数据库 lanechange（utf8mb4）和账号 lane_user
